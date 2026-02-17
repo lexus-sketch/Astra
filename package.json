@@ -1,0 +1,27 @@
+{
+  "name": "astra-game-server-hosting",
+  "version": "1.0.0",
+  "description": "Game Server Hosting Platform with Pterodactyl Integration",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w frontend\" \"npm run dev -w backend\"",
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "start": "npm run start -w backend",
+    "lint": "npm run lint -w frontend && npm run lint -w backend",
+    "test": "node test-suite.mjs",
+    "test:bash": "bash test-console.sh",
+    "test:all": "npm run test && bash test-console.sh"
+  },
+  "devDependencies": {
+    "@types/uuid": "^10.0.0",
+    "concurrently": "^8.2.0"
+  },
+  "dependencies": {
+    "tsx": "^4.21.0"
+  }
+}
